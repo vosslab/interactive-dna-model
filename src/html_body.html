@@ -1,0 +1,29 @@
+<body>
+<div id="app-container">
+	<h1>Interactive DNA Replication &amp; Repair</h1>
+
+	<div id="controls">
+		<button id="mode-toggle" type="button" style="display:none">Toggle Mode</button>
+		<button id="reset-btn" type="button">Reset</button>
+		<span id="score-display">Attempts: 0 | Correct: 0</span>
+	</div>
+
+	<div id="mode-label">Mode: <strong id="mode-name">Replication</strong></div>
+
+	<div id="progress-bar">
+		<div id="progress-fill"></div>
+	</div>
+
+	<svg id="dna-svg" width="900" height="340" xmlns="http://www.w3.org/2000/svg">
+		<g id="dna-group"></g>
+		<g id="drop-zone-layer"></g>
+		<g id="enzyme-overlay"></g>
+	</svg>
+
+	<div id="enzyme-palette"></div>
+	<div id="keyboard-assist"></div>
+
+	<div id="feedback-area"></div>
+
+	<div id="tooltip-box"></div>
+</div>

@@ -1,0 +1,75 @@
+<body>
+<div id=app-container>
+  <header id=topbar>
+    <h1>Nucleotide excision repair</h1>
+    <div id=controls>
+      <button id=mode-toggle type=button>Toggle Mode</button>
+      <button id=reset-btn type=button>Reset</button>
+      <span id=score-display>Attempts: 0 | Correct: 0</span>
+    </div>
+    <div id=mode-label>Mode: <strong id=mode-name>Repair</strong></div>
+  </header>
+
+  <section id=damage-panel>
+    <h2>Damage source</h2>
+    <div id=damage-source-list></div>
+    <div id=damage-legend>
+      <span class=legend-label>Damage legend:</span>
+      <span class=legend-item><span class="legend-icon legend-dimer"></span> UV dimer</span>
+      <span class=legend-item><span class="legend-icon legend-crosslink"></span> Cross-link</span>
+      <span class=legend-item><span class="legend-icon legend-lesion"></span> Base lesion</span>
+    </div>
+    <div id=pathway-row>
+      <span>Suggested pathway:</span>
+      <strong id=pathway-name>BER</strong>
+    </div>
+    <div id=pathway-switch></div>
+  </section>
+  <section id=howto-panel>
+    <h2>How to use this</h2>
+    <ol>
+      <li>Pick a damage source.</li>
+      <li>Keep the suggested pathway, or switch pathway buttons.</li>
+      <li>Drag the highlighted enzyme card onto the glowing DNA zone.</li>
+      <li>Repeat until all 4 repair steps are complete.</li>
+    </ol>
+    <p id=current-step><strong>Current step:</strong> waiting...</p>
+  </section>
+  <section id=start-gate>
+    <p><strong>Start here:</strong> choose one damage source above to begin the simulation.</p>
+  </section>
+
+  <section id=sim-shell>
+    <section id=lesson-layout>
+      <aside id=teaching-panel>
+        <ul>
+          <li>Damage is recognized by protein factors assembled at one locus.</li>
+          <li>Dual cuts are made at the 5' and 3' sides of the damaged tract.</li>
+          <li>The damaged oligonucleotide is removed from the DNA strand.</li>
+          <li>DNA polymerase fills the gap and ligase seals the backbone.</li>
+        </ul>
+      </aside>
+      <section id=process-panel>
+        <div id=ner-steps></div>
+      </section>
+    </section>
+    <div id=progress-bar><div id=progress-fill></div></div>
+    <svg id=dna-svg width=980 height=360 xmlns=http://www.w3.org/2000/svg>
+      <defs>
+        <linearGradient id=dnaCoreGradient x1=0 x2=1 y1=0 y2=0>
+          <stop offset=0% stop-color=#12b5ff></stop>
+          <stop offset=50% stop-color=#1fd2be></stop>
+          <stop offset=100% stop-color=#12b5ff></stop>
+        </linearGradient>
+      </defs>
+      <g id=dna-group></g>
+      <g id=drop-zone-layer></g>
+      <g id=damage-layer></g>
+      <g id=enzyme-overlay></g>
+    </svg>
+    <div id=enzyme-palette></div>
+    <div id=keyboard-assist></div>
+  </section>
+  <div id=feedback-area></div>
+  <div id=tooltip-box></div>
+</div>
